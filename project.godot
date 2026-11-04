@@ -42,6 +42,10 @@ movie_writer/movie_file="/Users/harutaakihisa/developgame/celeron_game_dev/video
 
 import/blender/enabled=false
 
+[global_group]
+
+RotatingFloor=""
+
 [input]
 
 ui_select={

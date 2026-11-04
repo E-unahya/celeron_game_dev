@@ -84,7 +84,6 @@ func _physics_process(delta: float) -> void:
 			current_gravity = get_gravity()
 		coyote_time_counter -= delta
 		velocity += current_gravity
-		debug_label.text = "Current Gravity is " + str(current_gravity)+"\n velocity is " + str(velocity)
 	else:
 		coyote_time_counter = coyote_time
 
@@ -141,7 +140,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			shadow_mesh_position = shadow_ray_cast_3d.get_collision_point() + Vector3(0, 0.05, 0)
 		shadow_mesh.global_position = shadow_mesh_position
-
+	
+	if velocity.x > 10 or velocity.z > 10 or velocity.x < -10 or velocity.z < -10:
+		debug_label.text = "Current Gravity is " + str(current_gravity)+"\n velocity is " + str(velocity)
+		velocity = velocity.normalized()
 	move_and_slide()
 
 

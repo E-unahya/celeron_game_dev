@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://jp4kyau1vyqt"]
+
+[ext_resource type="Script" uid="uid://bh8kqw05h84mc" path="res://Stages/moving_floor.gd" id="1_tdqip"]
+[ext_resource type="PackedScene" uid="uid://cobcnu73rcac8" path="res://3DModel/moving_floor.tscn" id="2_al4d4"]
+[ext_resource type="PhysicsMaterial" uid="uid://bkomp2y6vw3mj" path="res://physics/not_friction.tres" id="3_k1qwd"]
+
+[sub_resource type="Animation" id="Animation_7myd8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpinningFloor/SpinFloor:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xocc3"]
+resource_name = "moving"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpinningFloor/SpinFloor:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7myd8"]
+_data = {
+&"RESET": SubResource("Animation_7myd8"),
+&"moving": SubResource("Animation_xocc3")
+}
+
+[node name="SpinningFloor" type="AnimationPlayer" unique_id=1835354919]
+libraries/ = SubResource("AnimationLibrary_7myd8")
+script = ExtResource("1_tdqip")
+
+[node name="SpinFloor" type="Marker3D" parent="." unique_id=502371261]
+
+[node name="MovingFloor4" parent="SpinFloor" unique_id=53511356 instance=ExtResource("2_al4d4")]
+transform = Transform3D(1.0000002, 0, 1.1250377e-06, 0, 1, 0, -1.1250377e-06, 0, 1.0000002, -4.9591064e-05, 0, 9.998901)
+physics_material_override = ExtResource("3_k1qwd")
+sync_to_physics = false
+
+[node name="MovingFloor5" parent="SpinFloor" unique_id=1201116716 instance=ExtResource("2_al4d4")]
+transform = Transform3D(1.0000002, 0, 1.1250377e-06, 0, 1, 0, -1.1250377e-06, 0, 1.0000002, -10, 0, 1.5258789e-05)
+physics_material_override = ExtResource("3_k1qwd")
+sync_to_physics = false
+
+[node name="MovingFloor6" parent="SpinFloor" unique_id=688254465 instance=ExtResource("2_al4d4")]
+transform = Transform3D(1.0000002, 0, 1.1250377e-06, 0, 1, 0, -1.1250377e-06, 0, 1.0000002, 10.000297, 0, -0.0039367676)
+physics_material_override = ExtResource("3_k1qwd")
+sync_to_physics = false
+
+[node name="MovingFloor7" parent="SpinFloor" unique_id=88344811 instance=ExtResource("2_al4d4")]
+transform = Transform3D(1.0000002, 0, 1.1250377e-06, 0, 1, 0, -1.1250377e-06, 0, 1.0000002, -4.005432e-05, 0, -10.016243)
+physics_material_override = ExtResource("3_k1qwd")
+sync_to_physics = false
