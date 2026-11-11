@@ -75,6 +75,42 @@ _data = {
 &"RESET": SubResource("Animation_f2vx8")
 }
 
+[sub_resource type="Animation" id="Animation_7myd8"]
+resource_name = "move_to"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 2, -43), Vector3(1, 12, -65)]
+}
+
+[sub_resource type="Animation" id="Animation_gox4s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 2, -43)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h4vrd"]
+_data = {
+&"MoveTo": SubResource("Animation_7myd8"),
+&"RESET": SubResource("Animation_gox4s")
+}
+
 [sub_resource type="Animation" id="Animation_118qq"]
 length = 0.001
 tracks/0/type = "value"
@@ -449,7 +485,7 @@ skeleton = NodePath("../../../..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 13.8, -109)
 collision_layer = 0
 script = ExtResource("25_brsyt")
-stage_path = "uid://d2ldvpmxfxrty"
+stage_path = "uid://bvwrqhvqhk7nb"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TransrationArea" unique_id=842473704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 22.2, -44)
@@ -470,14 +506,13 @@ sync_to_physics = false
 libraries/ = SubResource("AnimationLibrary_f2vx8")
 script = ExtResource("20_uph5i")
 
-[node name="MoveTo2" parent="." unique_id=1923450611 instance=ExtResource("19_esmpu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 12, -153)
+[node name="MoveTo3" parent="." unique_id=297363329 instance=ExtResource("19_esmpu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -43)
 rotation_edit_mode = 1
 sync_to_physics = false
 
-[node name="MoveFloorAnimation" type="AnimationPlayer" parent="MoveTo2" unique_id=3218270]
-libraries/ = SubResource("AnimationLibrary_f2vx8")
-script = ExtResource("20_uph5i")
+[node name="MoveFloorAnimation" type="AnimationPlayer" parent="MoveTo3" unique_id=1631748550]
+libraries/ = SubResource("AnimationLibrary_h4vrd")
 
 [node name="MovingFloor" type="AnimationPlayer" parent="." unique_id=489294895]
 libraries/ = SubResource("AnimationLibrary_118qq")
@@ -519,4 +554,4 @@ transform = Transform3D(-3.496911e-07, 0, -8, 0, 1, 0, 8, 0, -3.496911e-07, 1, 4
 [connection signal="all_box_breaked" from="StageUI" to="Star" method="_on_stage_ui_all_box_breaked"]
 
 [editable path="MoveTo"]
-[editable path="MoveTo2"]
+[editable path="MoveTo3"]

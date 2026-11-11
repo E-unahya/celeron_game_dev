@@ -10,6 +10,8 @@
 [ext_resource type="LabelSettings" uid="uid://cu6mupla0qu01" path="res://UI/UIFonts.tres" id="8_c5pn8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fi0fh"]
+sky_top_color = Color(0.827451, 0.63529414, 0.2627451, 1)
+sky_horizon_color = Color(0.26666668, 0.45490196, 0.83137256, 1)
 
 [sub_resource type="Sky" id="Sky_1023x"]
 sky_material = SubResource("ProceduralSkyMaterial_fi0fh")
@@ -17,9 +19,9 @@ sky_material = SubResource("ProceduralSkyMaterial_fi0fh")
 [sub_resource type="Environment" id="Environment_fwqck"]
 background_mode = 2
 sky = SubResource("Sky_1023x")
-fog_enabled = true
-fog_light_energy = 2.0
+fog_light_color = Color(0.827451, 0.63529414, 0.2627451, 1)
 fog_density = 0.07
+volumetric_fog_albedo = Color(0.827451, 0.63529414, 0.2627451, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fi0fh"]
 size = Vector3(50, 30, 1)
@@ -50,13 +52,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2
 
 [node name="Door" parent="." unique_id=235684395 instance=ExtResource("4_4p6no")]
 transform = Transform3D(-1.0606601, 0, 1.0606601, 0, 1.5, 0, -1.0606601, 0, -1.0606601, -11, 2, 9)
-to_stage = "uid://bd1wyqcgbc0hi"
-stage_name = "ゆっくり進んでいってね！！！！！"
+to_stage = "uid://cih2vdwd5rg3l"
+stage_name = "ヤーサンシティ郊外の一角！！！！！"
 
 [node name="Door2" parent="." unique_id=1369329253 instance=ExtResource("4_4p6no")]
 transform = Transform3D(1.06066, 0, 1.0606602, 0, 1.5, 0, -1.0606602, 0, 1.06066, -11, 2, -9)
-to_stage = "uid://vhob0lfq52gi"
-stage_name = "思ったよりしんどこのガラクタロード"
+to_stage = "uid://5l6unck18b5o"
+stage_name = "目指せ!みかじめマスター"
 
 [node name="Door3" parent="." unique_id=140928673 instance=ExtResource("4_4p6no")]
 transform = Transform3D(-0.86036444, 0, -1.228728, 0, 1.5, 0, 1.228728, 0, -0.86036444, 10, 2, 9)

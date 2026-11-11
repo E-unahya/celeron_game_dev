@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://dembk681fqflk"]
+
+[ext_resource type="Script" uid="uid://pdmrhny8rl5m" path="res://world.gd" id="1_etlhd"]
+[ext_resource type="PackedScene" uid="uid://c16u1ytqqmdib" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Character/glTF/player.tscn" id="2_gsopj"]
+[ext_resource type="MeshLibrary" uid="uid://b1r7kx7j0xwjh" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/modular_platforms.meshlib" id="3_bcekj"]
+[ext_resource type="MeshLibrary" uid="uid://rgo1nut0r4tw" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Level and Mechanics/glTF/hazard_mesh.tres" id="4_6wsx4"]
+[ext_resource type="MeshLibrary" uid="uid://c3avuxfewjumu" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Nature/Natures.tres" id="5_qretb"]
+[ext_resource type="PackedScene" uid="uid://dxiwsfmdc2pvt" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Powerups and Pickups/tscn/star.tscn" id="6_xc8m6"]
+[ext_resource type="Script" uid="uid://s5vof8a5lm1x" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Character/glTF/player_camera.gd" id="7_8drqw"]
+[ext_resource type="AudioStream" uid="uid://drx5iwdbn41mg" path="res://SE/オリジナルぶっ飛ばし効果音.ogg" id="8_cfuhp"]
+[ext_resource type="AudioStream" uid="uid://vs3cnaujvogi" path="res://SE/ジャンプで踏んだ時の音.ogg" id="9_ipw3q"]
+[ext_resource type="AudioStream" uid="uid://dveb037ucvyq7" path="res://SE/打撃4.mp3" id="10_ncf0l"]
+[ext_resource type="AudioStream" uid="uid://b50ya36ewe3d" path="res://SE/カーソル移動11.mp3" id="11_no1n7"]
+[ext_resource type="PackedScene" uid="uid://u6qywtly2rgb" path="res://3DModel/Particle/box_break_particle.tscn" id="12_4p7pv"]
+[ext_resource type="PackedScene" path="res://3DModel/Ultimate Monsters/Blob/scene/pinkblob.tscn" id="13_s3a7b"]
+[ext_resource type="PackedScene" uid="uid://byoyur67ae7gj" path="res://3DModel/Ultimate Monsters/Big/tscn/orc.tscn" id="15_1efjx"]
+[ext_resource type="PackedScene" uid="uid://b1s2ys3udjpdl" path="res://UI/StageUI.tscn" id="18_ot6ko"]
+[ext_resource type="Script" uid="uid://ff16i3btnl7x" path="res://Stages/transration_area.gd" id="19_cjgb6"]
+[ext_resource type="PackedScene" uid="uid://bbqtg4iqgdvm6" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Level and Mechanics/scene/tower_2.tscn" id="28_ltxyd"]
+
+[sub_resource type="Sky" id="Sky_khg4q"]
+
+[sub_resource type="Environment" id="Environment_e7sj2"]
+background_mode = 2
+background_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+sky = SubResource("Sky_khg4q")
+fog_enabled = true
+fog_light_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_036b0"]
+size = Vector3(168, 4, 676)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ytv77"]
+size = Vector3(2, 1, 2)
+
+[node name="World" type="Node3D" unique_id=706768811]
+script = ExtResource("1_etlhd")
+stage_name = ""
+goal_stage = "uid://cuamn10dv4wa"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1167102710]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 34.6932, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1569862025]
+environment = SubResource("Environment_e7sj2")
+
+[node name="Player" parent="." unique_id=298166857 instance=ExtResource("2_gsopj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, -150)
+collision_mask = 9
+platform_floor_layers = 4278190088
+check_point = Vector3(0, 0, 0)
+zanki = 3
+
+[node name="StageMap" type="GridMap" parent="." unique_id=1477278548]
+mesh_library = ExtResource("3_bcekj")
+collision_layer = 8
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(4, 65460, 196638, 4, 65461, 196638, 5, 65460, 196638, 5, 65461, 196638, 6, 65460, 196638, 6, 65461, 196638, 4, 65457, 196638, 4, 65458, 196638, 5, 65457, 196638, 5, 65458, 196638, 6, 65457, 196638, 6, 65458, 196638, 4, 65454, 196638, 4, 65455, 196638, 5, 65454, 196638, 5, 65455, 196638, 6, 65454, 196638, 6, 65455, 196638, 1, 65457, 196638, 1, 65458, 196638, 1, 65459, 196638, 1, 65460, 196638, 1, 65461, 196638, 2, 65457, 196638, 2, 65458, 196638, 2, 65459, 196638, 2, 65460, 196638, 2, 65461, 196638, 8, 65457, 196638, 8, 65458, 196638, 8, 65459, 196638, 8, 65460, 196638, 8, 65461, 196638, 9, 65457, 196638, 9, 65458, 196638, 9, 65459, 196638, 9, 65460, 196638, 9, 65461, 196638, 1, 65448, 196638, 1, 65449, 196638, 1, 65450, 196638, 1, 65451, 196638, 1, 65452, 196638, 2, 65448, 196638, 2, 65449, 196638, 2, 65450, 196638, 2, 65451, 196638, 2, 65452, 196638, 3, 65448, 196638, 3, 65449, 196638, 3, 65450, 196638, 3, 65451, 196638, 3, 65452, 196638, 4, 65445, 196638, 4, 65446, 196638, 4, 65447, 196638, 4, 65448, 196638, 4, 65449, 196638, 4, 65450, 196638, 4, 65451, 196638, 4, 65452, 196638, 5, 65445, 196638, 5, 65446, 196638, 5, 65447, 196638, 5, 65448, 196638, 5, 65449, 196638, 5, 65450, 196638, 5, 65451, 196638, 5, 65452, 196638, 6, 65445, 196638, 6, 65446, 196638, 6, 65447, 196638, 6, 65448, 196638, 6, 65449, 196638, 6, 65450, 196638, 6, 65451, 196638, 6, 65452, 196638, 7, 65448, 196638, 7, 65449, 196638, 7, 65450, 196638, 7, 65451, 196638, 7, 65452, 196638, 8, 65448, 196638, 8, 65449, 196638, 8, 65450, 196638, 8, 65451, 196638, 8, 65452, 196638, 9, 65448, 196638, 9, 65449, 196638, 9, 65450, 196638, 9, 65451, 196638, 9, 65452, 196638, 65546, 65445, 196638, 65546, 65446, 196638, 65546, 65447, 196638, 65546, 65448, 196638, 65546, 65449, 196638, 65546, 65450, 196638, 65546, 65451, 196638, 65546, 65452, 196638, 65546, 65453, 196638, 65546, 65454, 196638, 65546, 65455, 196638, 65546, 65456, 196638, 65546, 65457, 196638, 65546, 65458, 196638, 65546, 65459, 196638, 65546, 65460, 196638, 131082, 65445, 196638, 131082, 65446, 196638, 131082, 65447, 196638, 131082, 65448, 196638, 131082, 65449, 196638, 131082, 65450, 196638, 131082, 65451, 196638, 131082, 65452, 196638, 131082, 65453, 196638, 131082, 65454, 196638, 131082, 65455, 196638, 131082, 65456, 196638, 131082, 65457, 196638, 131082, 65458, 196638, 131082, 65459, 196638, 131082, 65460, 196638, 131082, 65461, 196638, 65536, 65456, 196638, 65536, 65457, 196638, 65536, 65458, 196638, 65536, 65459, 196638, 65536, 65460, 196638, 65536, 65445, 196638, 65536, 65446, 196638, 65536, 65447, 196638, 65536, 65448, 196638, 65536, 65449, 196638, 65536, 65450, 196638, 65536, 65451, 196638, 65536, 65452, 196638, 65536, 65453, 196638, 65536, 65454, 196638, 65536, 65455, 196638, 131072, 65449, 196638, 131072, 65450, 196638, 131072, 65451, 196638, 131072, 65452, 196638, 131072, 65453, 196638, 131072, 65454, 196638, 131072, 65455, 196638, 131072, 65456, 196638, 131072, 65457, 196638, 131072, 65458, 196638, 131072, 65459, 196638, 131072, 65460, 196638, 131072, 65461, 196638, 131072, 65445, 196638, 131072, 65446, 196638, 131072, 65447, 196638, 131072, 65448, 196638, 4, 65443, 196638, 5, 65443, 196638, 6, 65443, 196638, 3, 65442, 196638, 4, 65442, 196638, 5, 65442, 196638, 6, 65442, 196638, 7, 65442, 196638, 4, 65441, 196638, 5, 65441, 196638, 6, 65441, 196638, 7, 65441, 196638, 8, 65441, 196638, 2, 65441, 196638, 3, 65441, 196638, 3, 65440, 196638, 4, 65440, 196638, 5, 65440, 196638, 6, 65440, 196638, 7, 65440, 196638, 8, 65440, 196638, 9, 65440, 196638, 1, 65440, 196638, 2, 65440, 196638, 1, 65439, 196638, 2, 65439, 196638, 3, 65439, 196638, 4, 65439, 196638, 5, 65439, 196638, 6, 65439, 196638, 7, 65439, 196638, 8, 65439, 196638, 9, 65439, 196638, 2, 65438, 196638, 3, 65438, 196638, 4, 65438, 196638, 5, 65438, 196638, 6, 65438, 196638, 7, 65438, 196638, 8, 65438, 196638, 9, 65438, 196638, 10, 65438, 196638, 10, 65439, 196638, 0, 65438, 196638, 0, 65439, 196638, 1, 65438, 196638, 65536, 65462, 196638, 65546, 65462, 196638, 131072, 65462, 196638, 131082, 65462, 196638, 131071, 65438, 196638, 131071, 65439, 196638, 65547, 65438, 196638, 65547, 65439, 196638, 0, 65461, 196638, 0, 65462, 196638, 0, 65463, 196638, 0, 65464, 196638, 0, 65465, 196638, 1, 65462, 196638, 1, 65463, 196638, 1, 65464, 196638, 1, 65465, 196638, 2, 65462, 196638, 2, 65463, 196638, 2, 65464, 196638, 2, 65465, 196638, 3, 65461, 196638, 3, 65462, 196638, 3, 65463, 196638, 3, 65464, 196638, 3, 65465, 196638, 4, 65462, 196638, 4, 65463, 196638, 4, 65464, 196638, 4, 65465, 196638, 5, 65462, 196638, 5, 65463, 196638, 5, 65464, 196638, 5, 65465, 196638, 6, 65462, 196638, 6, 65463, 196638, 6, 65464, 196638, 6, 65465, 196638, 7, 65461, 196638, 7, 65462, 196638, 7, 65463, 196638, 7, 65464, 196638, 7, 65465, 196638, 8, 65462, 196638, 8, 65463, 196638, 8, 65464, 196638, 8, 65465, 196638, 9, 65462, 196638, 9, 65463, 196638, 9, 65464, 196638, 9, 65465, 196638, 10, 65461, 196638, 10, 65462, 196638, 10, 65463, 196638, 10, 65464, 196638, 10, 65465, 196638, 65536, 65465, 196638, 65537, 65465, 196638, 65538, 65465, 196638, 65539, 65465, 196638, 65540, 65465, 196638, 65541, 65465, 196638, 65542, 65465, 196638, 65543, 65465, 196638, 65544, 65465, 196638, 65545, 65465, 196638, 65546, 65465, 196638, 131072, 65465, 196638, 131073, 65465, 196638, 131074, 65465, 196638, 131075, 65465, 196638, 131076, 65465, 196638, 131077, 65465, 196638, 131078, 65465, 196638, 131079, 65465, 196638, 131080, 65465, 196638, 131081, 65465, 196638, 131082, 65465, 196638, 65536, 65463, 196638, 65536, 65464, 196638, 65546, 65463, 196638, 65546, 65464, 196638, 131072, 65463, 196638, 131072, 65464, 196638, 131082, 65463, 196638, 131082, 65464, 196638, 196607, 65439, 1048606, 196607, 65438, 1048606, 196607, 65437, 1048606, 131083, 65438, 1048606, 131083, 65439, 1048606)
+}
+metadata/_editor_floor_ = Vector3(5, 2, 3)
+
+[node name="TrapMap" type="GridMap" parent="." unique_id=259463488]
+mesh_library = ExtResource("4_6wsx4")
+cell_size = Vector3(2, 4, 2)
+collision_layer = 8
+collision_mask = 8
+
+[node name="BackGroundMap" type="GridMap" parent="." unique_id=1885706434]
+mesh_library = ExtResource("5_qretb")
+collision_layer = 8
+collision_mask = 8
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Star" parent="." unique_id=342282025 instance=ExtResource("6_xc8m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 5, 291)
+
+[node name="RakkaArea" type="Area3D" parent="." unique_id=2021322112]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RakkaArea" unique_id=1373615503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 87)
+shape = SubResource("BoxShape3D_036b0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=683169920 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.5, 0, -0.5, 0.8660253, 0, 11, 3)
+near = 2.0
+far = 50.0
+script = ExtResource("7_8drqw")
+follow_target = NodePath("../Player")
+offset = Vector3(0, 6, 8)
+offrotate = Vector3(0, 0, 0)
+
+[node name="AttackSE" type="AudioStreamPlayer" parent="." unique_id=1723909116]
+stream = ExtResource("8_cfuhp")
+volume_db = -15.0
+max_polyphony = 8
+
+[node name="JumpBounceSE" type="AudioStreamPlayer" parent="." unique_id=79777335]
+stream = ExtResource("9_ipw3q")
+max_polyphony = 8
+
+[node name="BoxBreakSE" type="AudioStreamPlayer" parent="." unique_id=1002706078]
+stream = ExtResource("10_ncf0l")
+max_polyphony = 8
+
+[node name="FruitsGetSE" type="AudioStreamPlayer" parent="." unique_id=1105659113]
+stream = ExtResource("11_no1n7")
+max_polyphony = 8
+
+[node name="BoxBreakParticle" parent="." unique_id=731474296 instance=ExtResource("12_4p7pv")]
+
+[node name="fruits" type="Node" parent="." unique_id=1946724382]
+
+[node name="Enemies" type="Node" parent="." unique_id=818959743]
+
+[node name="PinkBlob" parent="Enemies" unique_id=1932858319 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -153)
+
+[node name="PinkBlob2" parent="Enemies" unique_id=1063932170 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -153)
+
+[node name="PinkBlob3" parent="Enemies" unique_id=188625066 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -153)
+
+[node name="PinkBlob4" parent="Enemies" unique_id=478521247 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -159)
+
+[node name="PinkBlob5" parent="Enemies" unique_id=569624167 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -159)
+
+[node name="PinkBlob6" parent="Enemies" unique_id=1331990985 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -159)
+
+[node name="PinkBlob7" parent="Enemies" unique_id=702148243 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -165)
+
+[node name="PinkBlob8" parent="Enemies" unique_id=585947456 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -165)
+
+[node name="PinkBlob9" parent="Enemies" unique_id=1681514547 instance=ExtResource("13_s3a7b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -165)
+
+[node name="Orc" parent="Enemies" unique_id=785729179 instance=ExtResource("15_1efjx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, -174)
+
+[node name="Orc2" parent="Enemies" unique_id=654306177 instance=ExtResource("15_1efjx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2, -174)
+
+[node name="Boxs" type="Node" parent="." unique_id=1067182013]
+
+[node name="StageUI" parent="." unique_id=1948447596 instance=ExtResource("18_ot6ko")]
+
+[node name="Meshes" type="Node" parent="." unique_id=1586686172]
+
+[node name="Gimmick" type="Node" parent="." unique_id=564244054]
+
+[node name="TransrationArea" type="Area3D" parent="." unique_id=1543918038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 13.8, -109)
+collision_layer = 0
+script = ExtResource("19_cjgb6")
+stage_path = "uid://d2ldvpmxfxrty"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TransrationArea" unique_id=842473704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 22.2, -44)
+shape = SubResource("BoxShape3D_ytv77")
+debug_color = Color(0, 0.17254902, 0.827451, 1)
+
+[node name="Walls" type="Node" parent="." unique_id=453183075]
+
+[node name="Tower" parent="." unique_id=90919770 instance=ExtResource("28_ltxyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 20, -160)
+
+[connection signal="dead" from="Player" to="." method="_on_player_dead"]
+[connection signal="still_alive" from="Player" to="." method="_on_player_still_alive"]
+[connection signal="got_it" from="Star" to="StageUI" method="_on_star_got_it"]
+[connection signal="area_entered" from="RakkaArea" to="." method="_on_rakka_area_area_entered"]
+[connection signal="body_entered" from="RakkaArea" to="Player" method="_on_rakka_area_body_entered"]
+[connection signal="body_entered" from="RakkaArea" to="Camera3D" method="_on_rakka_area_body_entered"]
+[connection signal="all_box_breaked" from="StageUI" to="Star" method="_on_stage_ui_all_box_breaked"]
+[connection signal="animation_finished" from="Tower/AnimationPlayer" to="." method="_on_tower_animation_finished"]
+
+[editable path="Tower"]
