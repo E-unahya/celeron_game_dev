@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dupjvv3trnpvk"]
 
-[ext_resource type="Script" uid="uid://byyst7j1mbasq" path="res://UI/thanks_for_playing.gd" id="1_k5kix"]
+[ext_resource type="Script" uid="uid://bmu27nr3ga744" path="res://UI/thanks_for_playing.gd" id="1_k5kix"]
 [ext_resource type="MeshLibrary" uid="uid://b1r7kx7j0xwjh" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/modular_platforms.meshlib" id="2_p8ipe"]
 [ext_resource type="PackedScene" uid="uid://u8cg0pj16wrl" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Character/glTF/Character.gltf" id="3_h68ks"]
 [ext_resource type="MeshLibrary" uid="uid://c3avuxfewjumu" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Nature/Natures.tres" id="4_j3qhd"]
@@ -4417,7 +4417,7 @@ data = {
 [node name="Character" parent="." unique_id=331114975 instance=ExtResource("3_h68ks")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="Skeleton3D" parent="Character/CharacterArmature" parent_id_path=PackedInt32Array(331114975, 472519396) index="0" unique_id=32614812]
+[node name="Skeleton3D" parent="Character/CharacterArmature" parent_id_path=PackedInt32Array(331114975, 2125764985) index="0" unique_id=1190629253]
 bones/1/rotation = Quaternion(7.85402e-06, 0.70295197, 0.7112374, 7.762523e-06)
 bones/2/rotation = Quaternion(-3.5526934e-15, 1.1920933e-07, -8.470341e-22, 1)
 bones/4/rotation = Quaternion(0.16683146, 4.3189974e-07, 1.03120186e-07, 0.9859855)
@@ -4443,7 +4443,7 @@ bones/26/rotation = Quaternion(-3.5526934e-15, 1.1920937e-07, -8.470344e-22, 1)
 bones/27/rotation = Quaternion(-7.85402e-06, 0.70295197, 0.7112374, -7.762523e-06)
 bones/28/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
 
-[node name="AnimationPlayer" parent="Character" index="1" unique_id=1518265743]
+[node name="AnimationPlayer" parent="Character" index="1" unique_id=1537286142]
 libraries/ = SubResource("AnimationLibrary_pdhk0")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=505765471]

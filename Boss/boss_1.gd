@@ -399,4 +399,4 @@ func _on_stun_started() -> void:
 
 func _on_knock_out() -> void:
 	print("KNOCKOUT!!!")
-	Global.load_scene_async("res://Stages/StageSelect.tscn")
+	Global.load_scene_async("res://UI/ThanksForPlaying.tscn")
