@@ -129,8 +129,7 @@ func transration(tscn_path:String):
 	for t in get_tree().get_processed_tweens():
 		# とりあえずTweenが働いているところを全てkill
 		t.kill()
-	get_tree().call_deferred("change_scene_to_file", tscn_path)
-
+	Global.load_scene_async(tscn_path)
 
 func _on_transration_area_body_entered(body: Node3D, stage_path: String) -> void:
 	transration(stage_path)

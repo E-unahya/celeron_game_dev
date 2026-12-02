@@ -106,7 +106,7 @@ shape = SubResource("BoxShape3D_fi0fh")
 
 [node name="GoToBoss" parent="." unique_id=1404757981 node_paths=PackedStringArray("stages") instance=ExtResource("7_43py4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 7, 1)
-boss_stage = "uid://kaifvkw6xkvi"
+boss_stage = "uid://fa72irpj4upt"
 stages = [NodePath("../Door"), NodePath("../Door2"), NodePath("../Door3"), NodePath("../Door4")]
 
 [node name="Label" type="Label" parent="." unique_id=1671711441]

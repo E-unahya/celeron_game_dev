@@ -4,7 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://caucxmya8k6rr" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Powerups and Pickups/glTF/Thunder.gltf" id="2_o6vwh"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1023x"]
-radius = 3.0
+radius = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iq06j"]
+blend_mode = 3
+cull_mode = 2
+shading_mode = 0
+diffuse_mode = 1
 
 [node name="GoToBoss" type="Area3D" unique_id=1404757981 node_paths=PackedStringArray("stages")]
 collision_layer = 0
@@ -17,7 +23,8 @@ shape = SubResource("SphereShape3D_1023x")
 [node name="Thunder" parent="." unique_id=701886166 instance=ExtResource("2_o6vwh")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=739928872]
+[node name="Thunder" parent="Thunder" index="0" unique_id=1933277949]
+material_overlay = SubResource("StandardMaterial3D_iq06j")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 
