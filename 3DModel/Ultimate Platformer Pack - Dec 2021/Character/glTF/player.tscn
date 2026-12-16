@@ -5,6 +5,10 @@
 [ext_resource type="AnimationLibrary" uid="uid://de1cq3225jm7t" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Character/glTF/Attack.res" id="3_pkfoi"]
 [ext_resource type="AudioStream" uid="uid://bbqxe2nssudso" path="res://BGM/RushHour.mp3" id="4_rarv1"]
 
+[sub_resource type="Curve" id="Curve_blw4i"]
+_data = [Vector2(0, 0.099999905), 0.0, 0.0, 0, 0, Vector2(0.51641786, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="Animation" id="Animation_1cey5"]
 resource_name = "Death"
 length = 0.9583333
@@ -2899,6 +2903,30 @@ tracks/30/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("CharacterArmature/Skeleton3D/Arms/Trail3D:visible")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("CharacterArmature/Skeleton3D/Arms/Trail3D2:visible")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_ja3wp"]
 resource_name = "Run"
@@ -4756,31 +4784,75 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 
 [node name="Skeleton3D" parent="CharacterArmature" index="0" unique_id=1190629253]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/rotation = Quaternion(7.85402e-06, 0.70295197, 0.7112374, 7.762523e-06)
+bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/rotation = Quaternion(-3.5526934e-15, 1.1920933e-07, -8.470341e-22, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/rotation = Quaternion(0.16683145, 4.3189974e-07, 1.0312019e-07, 0.9859855)
+bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(-0.013158742, -8.3226064e-07, -2.9428553e-09, 0.99991345)
+bones/5/skin_scale = Vector3(1, 1, 1)
 bones/6/rotation = Quaternion(-0.027065465, 6.777682e-07, -1.8720296e-09, 0.99963367)
+bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(-0.084953085, -0.00027447942, 2.3338973e-05, 0.9963849)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(-0.1394561, 0.009856243, -0.018561184, 0.99000525)
+bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.41355312, -0.089906774, 0.19620739, 0.88453)
+bones/10/skin_scale = Vector3(1, 1, 1)
 bones/11/rotation = Quaternion(0.09481669, 0.049470495, 0.19345447, 0.975263)
+bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/rotation = Quaternion(-0.1394561, -0.009856276, 0.01856123, 0.99000525)
+bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/rotation = Quaternion(-0.41355312, 0.089906715, -0.19620733, 0.88453)
+bones/13/skin_scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.035130102, 0.012167384, -0.4102544, 0.91121304)
+bones/14/skin_scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(0.52678555, 0.50360876, 0.4741576, -0.4940139)
+bones/15/skin_scale = Vector3(1, 1, 1)
 bones/16/rotation = Quaternion(-0.017246334, 0.25878364, -0.22990243, 0.9380184)
+bones/16/skin_scale = Vector3(1, 1, 1)
 bones/17/rotation = Quaternion(0.012537885, 0.018195217, -0.006543083, 0.9997345)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
 bones/19/rotation = Quaternion(0.5267858, -0.5036087, -0.47415745, -0.49401394)
+bones/19/skin_scale = Vector3(1, 1, 1)
 bones/20/rotation = Quaternion(-0.017246343, -0.25878373, 0.2299025, 0.9380183)
+bones/20/skin_scale = Vector3(1, 1, 1)
 bones/21/rotation = Quaternion(0.0125379, -0.01819519, 0.0065430654, 0.9997345)
+bones/21/skin_scale = Vector3(1, 1, 1)
 bones/22/rotation = Quaternion(0.9101397, 0.013652579, 0.00735962, 0.41401115)
+bones/22/skin_scale = Vector3(1, 1, 1)
 bones/23/rotation = Quaternion(0.6922099, 0.011379804, 0.015124545, 0.721448)
+bones/23/skin_scale = Vector3(1, 1, 1)
 bones/24/rotation = Quaternion(0.9101398, -0.0136525985, -0.007358854, 0.414011)
+bones/24/skin_scale = Vector3(1, 1, 1)
 bones/25/rotation = Quaternion(0.6922098, -0.01137968, -0.015124411, 0.7214482)
+bones/25/skin_scale = Vector3(1, 1, 1)
 bones/26/rotation = Quaternion(-3.5526934e-15, 1.1920937e-07, -8.470344e-22, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
 bones/27/rotation = Quaternion(-7.85402e-06, 0.70295197, 0.7112374, -7.762523e-06)
+bones/27/skin_scale = Vector3(1, 1, 1)
 bones/28/rotation = Quaternion(-3.552734e-15, -5.9604645e-07, 3.3881257e-21, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+
+[node name="Trail3D" type="Trail3D" parent="CharacterArmature/Skeleton3D/Arms" parent_id_path=PackedInt32Array(2074015234) index="0" unique_id=1000706856]
+transform = Transform3D(1.25, 0, 1.0927847e-06, 0, 1.25, 0, -1.0927847e-06, 0, 1.25, 2, 1.25, -7.609809e-07)
+visible = false
+custom_aabb = AABB(-0.9, -0.9, -0.9, 1.8, 1.8, 1.8)
+width = 0.9
+width_curve = SubResource("Curve_blw4i")
+color = Color(0.58507407, 0.7682839, 0.99749786, 1)
+
+[node name="Trail3D2" type="Trail3D" parent="CharacterArmature/Skeleton3D/Arms" parent_id_path=PackedInt32Array(2074015234) index="1" unique_id=1643898398]
+transform = Transform3D(1.25, 0, 1.0927847e-06, 0, 1.25, 0, -1.0927847e-06, 0, 1.25, -1.75, 1.25, -1.3272153e-06)
+visible = false
+custom_aabb = AABB(-0.9, -0.9, -0.9, 1.8, 1.8, 1.8)
+width = 0.9
+width_curve = SubResource("Curve_blw4i")
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1537286142]
 libraries/ = SubResource("AnimationLibrary_l0s1q")

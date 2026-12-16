@@ -264,6 +264,9 @@ func _fire_bullet_at_player() -> void:
 	if parent_node == null:
 		bullet.queue_free()
 		return
+	# 見た目をそれっぽくするためにtrailを追加、設定は後で
+	var trail = preload("res://Boss/BossBulletsTrail3D.tscn")
+	bullet.add_child(trail.instantiate())
 	parent_node.add_child(bullet)
 	active_bullets.append(bullet)
 

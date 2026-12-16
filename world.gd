@@ -29,7 +29,6 @@ extends Node3D
 ## 箱をすべて破壊したときのご褒美アイテム
 @onready var star: = get_node_or_null("Star")
 
-
 var se_pitch_limit : int = 0
 
 func _ready():

@@ -1,6 +1,8 @@
 extends Node
 var next_scene : String
 
+# TODO スコアと壊した箱の数を何かしらの形で共有できるようにする。
+
 func go_to_stage(to_stage:String):
 	for t in get_tree().get_processed_tweens():
 	# とりあえずTweenが働いているところを全てkill

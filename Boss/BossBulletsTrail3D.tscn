@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bt81bx20bps6f"]
+
+[sub_resource type="Curve" id="Curve_w251a"]
+_data = [Vector2(0.25671643, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_rej3x"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[node name="BossBulletsTrail3d" type="Trail3D" unique_id=1047635682]
+custom_aabb = AABB(-0.5, -0.5, -0.5, 1, 1, 1)
+lifetime = 0.3
+width = 0.5
+width_curve = SubResource("Curve_w251a")
+color_gradient = SubResource("Gradient_rej3x")
