@@ -57,6 +57,7 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	if player.is_on_floor(): 
 		jump_bounce_se.pitch_scale = 1.0
+		se_pitch_limit = 0
 
 func _on_enemy_area_entered(area: Area3D) -> void:
 	if area.get_collision_layer_value(6) or area.get_collision_layer_value(2):

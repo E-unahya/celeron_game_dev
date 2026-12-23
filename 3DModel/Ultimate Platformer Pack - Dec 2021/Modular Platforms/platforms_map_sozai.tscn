@@ -24,14 +24,26 @@
 [ext_resource type="PackedScene" uid="uid://drnscefhrfdm1" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Single Height/glTF/Cube_Grass_Center.gltf" id="21_4tr7s"]
 [ext_resource type="PackedScene" uid="uid://cjy8ksftniff7" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Single Height/glTF/Cube_Grass_Corner.gltf" id="22_fngfw"]
 [ext_resource type="PackedScene" uid="uid://eb6x3rfkk2wg" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Single Height/glTF/Cube_Grass_Side.gltf" id="23_bc5cp"]
-[ext_resource type="PackedScene" uid="uid://bcodmf7m3qa0t" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Center_Slope01.glb" id="25_rxdr7"]
-[ext_resource type="PackedScene" uid="uid://cg1lok5n1rbjg" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Center_Slope02.glb" id="26_aewkk"]
-[ext_resource type="PackedScene" uid="uid://7n1on40dv3mu" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Corner_Tall_Slope01.glb" id="27_psdb6"]
-[ext_resource type="PackedScene" uid="uid://bbicqwh24iw8n" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Corner_Tall_Slope02.glb" id="28_7s7dn"]
-[ext_resource type="PackedScene" uid="uid://cph548bdcvwia" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Center_Slope01.glb" id="29_5u1m5"]
-[ext_resource type="PackedScene" uid="uid://dj3xdd1ftud8m" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Center_Slope02.glb" id="30_wu7nn"]
-[ext_resource type="PackedScene" uid="uid://dqjl18ak8toup" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Corner_Slope.glb" id="31_anu7k"]
+[ext_resource type="PackedScene" uid="uid://behbtdaw2yblr" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Center_Slope01.glb" id="25_rxdr7"]
+[ext_resource type="PackedScene" uid="uid://baknvdb6oxqfi" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Center_Slope02.glb" id="26_aewkk"]
+[ext_resource type="PackedScene" uid="uid://dku0rp87ugfne" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Corner_Tall_Slope01.glb" id="27_psdb6"]
+[ext_resource type="PackedScene" uid="uid://clbga70si185k" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Dirt_Corner_Tall_Slope02.glb" id="28_7s7dn"]
+[ext_resource type="PackedScene" uid="uid://dqk67w52y0wcs" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Center_Slope01.glb" id="29_5u1m5"]
+[ext_resource type="PackedScene" uid="uid://bbskd285rv847" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Center_Slope02.glb" id="30_wu7nn"]
+[ext_resource type="PackedScene" uid="uid://dh1of1fvdrxg" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Modular Platforms/Slopes/Cube_Grass_Corner_Slope.glb" id="31_anu7k"]
 [ext_resource type="PackedScene" uid="uid://ctm0o5loi6y2b" path="res://3DModel/Ultimate Platformer Pack - Dec 2021/Cubes/glTF/Cube_Default.gltf" id="32_aewkk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8m3r8"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fl7xl"]
+material = SubResource("StandardMaterial3D_8m3r8")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l03wy"]
+size = Vector3(2, 2, 2)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rxdr7"]
 points = PackedVector3Array(-1.0000002, 1.5, -1.0000001, -1.0000002, 1, 0.9999999, 1.0000002, 1.5, -1.0000001, 1.0000002, 1, 0.9999999)
@@ -56,6 +68,16 @@ points = PackedVector3Array(0.9997922, 1.467119, 1.1167189, 0.9999994, 1.7880614
 
 [node name="PlatformsMapSozai" type="Node3D" unique_id=664657808]
 script = ExtResource("1_a3vtk")
+
+[node name="InVisibleCube" type="Node3D" parent="." unique_id=1686541223]
+
+[node name="InVisibleCube" type="MeshInstance3D" parent="InVisibleCube" unique_id=2059275060]
+mesh = SubResource("BoxMesh_fl7xl")
+
+[node name="_StaticBody3D_20668" type="StaticBody3D" parent="InVisibleCube/InVisibleCube" unique_id=1799850238]
+
+[node name="_CollisionShape3D_20667" type="CollisionShape3D" parent="InVisibleCube/InVisibleCube/_StaticBody3D_20668" unique_id=1182869729]
+shape = SubResource("BoxShape3D_l03wy")
 
 [node name="Cube_Dirt_1x1Center2" parent="." unique_id=701524773 instance=ExtResource("1_fy5ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
@@ -128,49 +150,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
 
 [node name="Cube_Dirt_Center_Slope01" parent="." unique_id=1478543552 instance=ExtResource("25_rxdr7")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Center_Slope01/Cube_Dirt_Center_Slope01" parent_id_path=PackedInt32Array(1478543552, 1938867767) index="0" unique_id=939814871]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Center_Slope01/Cube_Dirt_Center_Slope01" parent_id_path=PackedInt32Array(1478543552, 2016360245) index="0" unique_id=939814871]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Dirt_Center_Slope01/Cube_Dirt_Center_Slope01/StaticBody3D" unique_id=1028566991]
 shape = SubResource("ConvexPolygonShape3D_rxdr7")
 
 [node name="Cube_Dirt_Center_Slope02" parent="." unique_id=741641379 instance=ExtResource("26_aewkk")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Center_Slope02/Cube_Dirt_Center_Slope02" parent_id_path=PackedInt32Array(741641379, 1504582216) index="0" unique_id=47763538]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Center_Slope02/Cube_Dirt_Center_Slope02" parent_id_path=PackedInt32Array(741641379, 996620645) index="0" unique_id=47763538]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Dirt_Center_Slope02/Cube_Dirt_Center_Slope02/StaticBody3D" unique_id=2138630754]
 shape = SubResource("ConvexPolygonShape3D_aewkk")
 
 [node name="Cube_Dirt_Corner_Tall_Slope01" parent="." unique_id=172568259 instance=ExtResource("27_psdb6")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Corner_Tall_Slope01/Cube_Dirt_Corner_Slope01" parent_id_path=PackedInt32Array(172568259, 1113081300) index="0" unique_id=212101474]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Corner_Tall_Slope01/Cube_Dirt_Corner_Slope01" parent_id_path=PackedInt32Array(172568259, 1970007747) index="0" unique_id=212101474]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Dirt_Corner_Tall_Slope01/Cube_Dirt_Corner_Slope01/StaticBody3D" unique_id=604775255]
 shape = SubResource("ConvexPolygonShape3D_psdb6")
 
 [node name="Cube_Dirt_Corner_Tall_Slope02" parent="." unique_id=224642216 instance=ExtResource("28_7s7dn")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Corner_Tall_Slope02/Cube_Dirt_Corner_Slope02" parent_id_path=PackedInt32Array(224642216, 1773842377) index="0" unique_id=1310612131]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Dirt_Corner_Tall_Slope02/Cube_Dirt_Corner_Slope02" parent_id_path=PackedInt32Array(224642216, 843225469) index="0" unique_id=1310612131]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Dirt_Corner_Tall_Slope02/Cube_Dirt_Corner_Slope02/StaticBody3D" unique_id=1188636689]
 shape = SubResource("ConvexPolygonShape3D_7s7dn")
 
 [node name="Cube_Grass_Center_Slope01" parent="." unique_id=921415516 instance=ExtResource("29_5u1m5")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Center_Slope01/Cube_Grass_Center_Tall_Slope01" parent_id_path=PackedInt32Array(921415516, 1264052563) index="0" unique_id=917379216]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Center_Slope01/Cube_Grass_Center_Tall_Slope01" parent_id_path=PackedInt32Array(921415516, 1002793058) index="0" unique_id=917379216]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Grass_Center_Slope01/Cube_Grass_Center_Tall_Slope01/StaticBody3D" unique_id=890930094]
 shape = SubResource("ConvexPolygonShape3D_5u1m5")
 
 [node name="Cube_Grass_Center_Slope02" parent="." unique_id=360549817 instance=ExtResource("30_wu7nn")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Center_Slope02/Cube_Grass_Center_Tall_Slope02" parent_id_path=PackedInt32Array(360549817, 471381770) index="0" unique_id=664847688]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Center_Slope02/Cube_Grass_Center_Tall_Slope02" parent_id_path=PackedInt32Array(360549817, 618789125) index="0" unique_id=664847688]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Grass_Center_Slope02/Cube_Grass_Center_Tall_Slope02/StaticBody3D" unique_id=332789781]
 shape = SubResource("ConvexPolygonShape3D_wu7nn")
 
 [node name="Cube_Grass_Corner_Slope" parent="." unique_id=1269108907 instance=ExtResource("31_anu7k")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Corner_Slope/Cube_Grass_Corner_Tall_Slope" parent_id_path=PackedInt32Array(1269108907, 215618984) index="0" unique_id=945639004]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_Grass_Corner_Slope/Cube_Grass_Corner_Tall_Slope" parent_id_path=PackedInt32Array(1269108907, 18999656) index="0" unique_id=945639004]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_Grass_Corner_Slope/Cube_Grass_Corner_Tall_Slope/StaticBody3D" unique_id=1440168087]
 shape = SubResource("ConvexPolygonShape3D_anu7k")
